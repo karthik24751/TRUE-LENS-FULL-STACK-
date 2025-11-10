@@ -1,0 +1,759 @@
+/* TrueLens Browser Extension Styles */
+
+/* Floating Button */
+#truelens-floating-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 16px;
+  cursor: pointer;
+  z-index: 999999;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#truelens-floating-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+}
+
+.truelens-logo svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Side Panel */
+#truelens-side-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 350px;
+  height: 100vh;
+  background: rgba(26, 26, 46, 0.95);
+  backdrop-filter: blur(10px);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 999998;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+.truelens-panel-hidden {
+  transform: translateX(100%);
+}
+
+.truelens-panel-visible {
+  transform: translateX(0);
+}
+
+.truelens-panel-header {
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.truelens-panel-header h3 {
+  margin: 0;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.truelens-panel-close {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.truelens-panel-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.truelens-panel-content {
+  padding: 20px;
+}
+
+.truelens-panel-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #999;
+}
+
+.truelens-panel-results {
+  color: white;
+}
+
+.truelens-panel-empty {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 40px 20px;
+}
+
+.truelens-result-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.truelens-result-header {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.truelens-verdict {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.truelens-confidence {
+  font-size: 14px;
+  color: #999;
+}
+
+.truelens-content-info,
+.truelens-risk-factors {
+  margin-bottom: 20px;
+}
+
+.truelens-content-info h4,
+.truelens-risk-factors h4 {
+  margin: 0 0 10px 0;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.truelens-content-info p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.truelens-risk-factors ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.truelens-risk-factors li {
+  padding: 6px 10px;
+  margin: 3px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  font-size: 12px;
+  color: #ccc;
+  border-left: 3px solid #667eea;
+}
+
+.truelens-action-buttons {
+  margin: 15px 0;
+}
+
+.truelens-report-btn {
+  width: 100%;
+  padding: 12px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.truelens-report-btn:hover {
+  background: #c82333;
+  transform: translateY(-1px);
+}
+
+.truelens-contact-info {
+  background: rgba(220, 53, 69, 0.1);
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #ccc;
+  line-height: 1.4;
+}
+
+.truelens-contact-info p {
+  margin: 3px 0;
+}
+
+/* Detailed Information Grids */
+.truelens-admin-details,
+.truelens-content-details,
+.truelens-technical-analysis {
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.truelens-admin-details h4,
+.truelens-content-details h4,
+.truelens-technical-analysis h4 {
+  margin: 0 0 12px 0;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-info-grid,
+.content-info-grid,
+.tech-info-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-item,
+.content-item,
+.tech-item {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 8px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+  border-left: 2px solid #667eea;
+}
+
+.admin-label,
+.content-label,
+.tech-label {
+  font-size: 11px;
+  color: #999;
+  font-weight: 500;
+}
+
+.admin-value,
+.content-value,
+.tech-value {
+  font-size: 12px;
+  color: #e0e0e0;
+  font-weight: 400;
+  word-break: break-word;
+}
+
+.admin-value a,
+.content-value a,
+.tech-value a {
+  color: #667eea;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.admin-value a:hover,
+.content-value a:hover,
+.tech-value a:hover {
+  text-decoration: underline;
+}
+
+.truelens-action-section {
+  background: rgba(220, 53, 69, 0.1);
+  border: 1px solid rgba(220, 53, 69, 0.2);
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.truelens-action-section h4 {
+  margin: 0 0 10px 0;
+  color: #dc3545;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.warning-text {
+  color: #dc3545;
+  font-size: 12px;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.truelens-verify-btn {
+  width: 100%;
+  padding: 10px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+.truelens-verify-btn:hover {
+  background: #5a67d8;
+  transform: translateY(-1px);
+}
+
+/* Mini Detection Indicators */
+.truelens-mini-indicator {
+  position: absolute;
+  pointer-events: all;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+.truelens-mini-badge {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.truelens-mini-badge:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.truelens-mini-badge.analyzing {
+  background: rgba(108, 117, 125, 0.9);
+  color: white;
+}
+
+.truelens-mini-badge.authentic {
+  background: rgba(40, 167, 69, 0.9);
+  color: white;
+}
+
+.truelens-mini-badge.possibly_ai {
+  background: rgba(255, 193, 7, 0.9);
+  color: #212529;
+}
+
+.truelens-mini-badge.ai_generated {
+  background: rgba(220, 53, 69, 0.9);
+  color: white;
+}
+
+.truelens-mini-icon {
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* Mini Spinner */
+.truelens-mini-spinner {
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-top: 1px solid white;
+  border-radius: 50%;
+  animation: truelens-spin 1s linear infinite;
+}
+
+/* Old Detection Indicators (keeping for compatibility) */
+.truelens-indicator {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.truelens-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: all;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.truelens-badge:hover {
+  transform: scale(1.05);
+}
+
+.truelens-badge.analyzing {
+  background: rgba(108, 117, 125, 0.9);
+  color: white;
+}
+
+.truelens-badge.authentic {
+  background: rgba(40, 167, 69, 0.9);
+  color: white;
+}
+
+.truelens-badge.possibly_ai {
+  background: rgba(255, 193, 7, 0.9);
+  color: #212529;
+}
+
+.truelens-badge.ai_generated {
+  background: rgba(220, 53, 69, 0.9);
+  color: white;
+}
+
+/* Spinner Animation */
+.truelens-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: truelens-spin 1s linear infinite;
+}
+
+@keyframes truelens-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Modal Styles */
+.truelens-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.truelens-modal-content {
+  background: #1a1a1a;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.truelens-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.truelens-modal-header h3 {
+  margin: 0;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.truelens-close {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.truelens-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.truelens-modal-body {
+  padding: 20px;
+  color: #e0e0e0;
+}
+
+.truelens-result-section,
+.truelens-user-section,
+.truelens-analysis-section,
+.truelens-action-section {
+  margin-bottom: 20px;
+}
+
+.truelens-result-section h4,
+.truelens-user-section h4,
+.truelens-analysis-section h4,
+.truelens-action-section h4 {
+  margin: 0 0 10px 0;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.truelens-verdict-display {
+  padding: 15px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.truelens-verdict-display.authentic {
+  background: rgba(40, 167, 69, 0.2);
+  border: 1px solid rgba(40, 167, 69, 0.3);
+  color: #28a745;
+}
+
+.truelens-verdict-display.possibly_ai {
+  background: rgba(255, 193, 7, 0.2);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  color: #ffc107;
+}
+
+.truelens-verdict-display.ai_generated {
+  background: rgba(220, 53, 69, 0.2);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  color: #dc3545;
+}
+
+.user-info {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.user-info a {
+  color: #667eea;
+  text-decoration: none;
+}
+
+.user-info a:hover {
+  text-decoration: underline;
+}
+
+.risk-factors {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.risk-factors li {
+  padding: 8px 12px;
+  margin: 5px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  font-size: 14px;
+  border-left: 3px solid #667eea;
+}
+
+.truelens-action-section {
+  background: rgba(220, 53, 69, 0.1);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(220, 53, 69, 0.2);
+}
+
+.truelens-actions {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.truelens-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.report-btn {
+  background: #dc3545;
+  color: white;
+}
+
+.report-btn:hover {
+  background: #c82333;
+  transform: translateY(-1px);
+}
+
+.verify-btn {
+  background: #667eea;
+  color: white;
+}
+
+.verify-btn:hover {
+  background: #5a67d8;
+  transform: translateY(-1px);
+}
+
+.truelens-contact-info {
+  margin-top: 15px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.truelens-contact-info p {
+  margin: 5px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .truelens-modal-content {
+    width: 95%;
+    margin: 10px;
+  }
+  
+  .truelens-actions {
+    flex-direction: column;
+  }
+  
+  .truelens-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  #truelens-floating-btn {
+    right: 10px;
+    padding: 10px 16px;
+  }
+  
+  .truelens-text {
+    display: none;
+  }
+}
+
+/* Platform-specific adjustments */
+body[data-truelens-platform="youtube"] .truelens-indicator {
+  top: 10px;
+  right: 10px;
+}
+
+body[data-truelens-platform="instagram"] .truelens-indicator {
+  top: 15px;
+  left: 15px;
+}
+
+body[data-truelens-platform="tiktok"] .truelens-indicator {
+  top: 20px;
+  right: 20px;
+}
+
+/* Animation for new indicators */
+.truelens-indicator {
+  animation: truelens-fadeIn 0.5s ease-out;
+}
+
+@keyframes truelens-fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .truelens-badge {
+    border-width: 2px;
+  }
+  
+  .truelens-modal-content {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .truelens-spinner {
+    animation: none;
+  }
+  
+  .truelens-indicator {
+    animation: none;
+  }
+  
+  * {
+    transition: none !important;
+  }
+}

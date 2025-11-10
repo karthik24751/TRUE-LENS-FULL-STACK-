@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrueLens AI Detector</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 350px;
+      min-height: 500px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .tagline {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .controls {
+      padding: 0 20px 20px;
+    }
+
+    .control-group {
+      margin-bottom: 20px;
+    }
+
+    .control-label {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #333;
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #667eea;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .platform-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .platform-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #667eea;
+    }
+
+    .action-buttons {
+      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .status {
+      padding: 15px 20px;
+      background: rgba(40, 167, 69, 0.2);
+      border: 1px solid rgba(40, 167, 69, 0.3);
+      margin: 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .status.inactive {
+      background: rgba(220, 53, 69, 0.2);
+      border-color: rgba(220, 53, 69, 0.3);
+    }
+
+    .footer {
+      padding: 15px 20px;
+      text-align: center;
+      font-size: 11px;
+      opacity: 0.7;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer a {
+      color: #667eea;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🔍 TrueLens</div>
+    <div class="tagline">AI Reality Detector & Protection</div>
+  </div>
+
+  <div class="status" id="status">
+    ✅ Active - Protecting you from AI-generated content
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-number" id="detectedCount">247</div>
+      <div class="stat-label">Content Analyzed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="blockedCount">23</div>
+      <div class="stat-label">AI Content Detected</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label class="control-label">
+        Real-time Protection
+        <label class="toggle-switch">
+          <input type="checkbox" id="enabledToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </label>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Detection Sensitivity</label>
+      <select id="sensitivitySelect" style="width: 100%; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">
+        <option value="low">Low - Only obvious AI content</option>
+        <option value="medium" selected>Medium - Balanced detection</option>
+        <option value="high">High - Maximum sensitivity</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Protected Platforms</label>
+      <div class="platform-grid">
+        <div class="platform-item">
+          <input type="checkbox" id="youtube" checked>
+          <label for="youtube">YouTube</label>
+        </div>
+        <div class="platform-item">
+          <input type="checkbox" id="instagram" checked>
+          <label for="instagram">Instagram</label>
+        </div>
+        <div class="platform-item">
+          <input type="checkbox" id="facebook" checked>
+          <label for="facebook">Facebook</label>
+        </div>
+        <div class="platform-item">
+          <input type="checkbox" id="twitter" checked>
+          <label for="twitter">Twitter/X</label>
+        </div>
+        <div class="platform-item">
+          <input type="checkbox" id="tiktok" checked>
+          <label for="tiktok">TikTok</label>
+        </div>
+        <div class="platform-item">
+          <input type="checkbox" id="linkedin" checked>
+          <label for="linkedin">LinkedIn</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <button class="btn btn-primary" id="analyzeCurrentPage">
+      🔍 Analyze Current Page
+    </button>
+    <button class="btn btn-secondary" id="openDashboard">
+      📊 Open Dashboard
+    </button>
+    <button class="btn btn-secondary" id="reportIssue">
+      🚨 Report Issue
+    </button>
+  </div>
+
+  <div class="footer">
+    <a href="http://localhost:3000" target="_blank">Visit TrueLens Website</a> • 
+    <a href="#" id="helpLink">Help & Support</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

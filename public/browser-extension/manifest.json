@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "TrueLens - AI Reality Detector",
+  "version": "1.0.0",
+  "description": "Detect deepfakes and AI-generated content directly in your browser",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TrueLens Detector"
+  }
+}
